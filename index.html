@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShieldWay Nigeria — Lawful Defense, Verified Access</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1B4332;
+    --forest-dark:#0F2A1E;
+    --sand:#EFE6D8;
+    --sand-light:#F8F3EA;
+    --ochre:#B9710C;
+    --ink:#20201C;
+    --rust:#7A3030;
+    --white:#FFFFFF;
+    --line: rgba(32,32,28,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--sand-light);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:var(--forest-dark);
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--sand-light);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;max-width:1120px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{width:34px;height:34px;flex-shrink:0;}
+  .brand-name{font-family:'Fraunces',serif;font-weight:600;font-size:19px;letter-spacing:0.2px;}
+  .brand-name span{color:var(--ochre);}
+  nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  nav a{font-size:14.5px;font-weight:500;color:var(--forest-dark);position:relative;padding-bottom:4px;}
+  nav a:hover{color:var(--ochre);}
+  .nav-cta{
+    background:var(--forest-dark);color:var(--white);
+    padding:9px 18px;border-radius:3px;font-size:14px;font-weight:500;
+  }
+  .nav-cta:hover{background:var(--ochre);}
+  @media (max-width:760px){ nav ul{display:none;} }
+
+  /* ===== Hero ===== */
+  .hero{
+    background:var(--forest-dark);
+    color:var(--sand-light);
+    padding:90px 0 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 26px);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.3fr 0.9fr;gap:56px;align-items:center;
+    position:relative;z-index:1;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.14em;
+    text-transform:uppercase;color:#D9C9A6;margin-bottom:18px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;background:var(--ochre);border-radius:50%;display:inline-block;}
+  .hero h1{
+    color:var(--white);font-size:46px;line-height:1.12;font-weight:600;max-width:560px;
+  }
+  .hero p.lead{
+    font-size:17px;color:#D9CDB8;max-width:480px;margin-top:20px;
+  }
+  .hero-actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:13px 24px;border-radius:3px;font-size:14.5px;font-weight:500;
+    border:1px solid transparent;cursor:pointer;
+  }
+  .btn-primary{background:var(--ochre);color:var(--forest-dark);}
+  .btn-primary:hover{background:#D6890F;}
+  .btn-ghost{border-color:rgba(255,255,255,0.35);color:var(--white);}
+  .btn-ghost:hover{border-color:var(--white);}
+
+  /* seal / signature element */
+  .seal-wrap{display:flex;justify-content:center;}
+  .seal{width:230px;height:230px;position:relative;}
+  .seal svg{width:100%;height:100%;}
+  .seal-rotate{animation:spin 38s linear infinite;}
+  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion: reduce){.seal-rotate{animation:none;}}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:34px;}
+    .seal{width:160px;height:160px;margin:0 auto;}
+  }
+
+  /* ===== Section shells ===== */
+  section{padding:84px 0;}
+  .section-head{max-width:620px;margin-bottom:50px;}
+  .section-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--ochre);margin-bottom:10px;display:block;
+  }
+  .section-head h2{font-size:32px;}
+  .section-head p{color:#534f44;margin-top:14px;font-size:15.5px;}
+  .demo-flag{
+    display:inline-block;margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;
+    background:rgba(122,48,48,0.1);color:var(--rust);border:1px solid rgba(122,48,48,0.3);
+    padding:5px 10px;border-radius:3px;
+  }
+
+  /* ===== Licensing steps ===== */
+  .steps{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--white);
+  }
+  .step{padding:28px 22px;border-right:1px solid var(--line);}
+  .step:last-child{border-right:none;}
+  .step .num{font-family:'IBM Plex Mono',monospace;color:var(--ochre);font-size:13px;font-weight:500;}
+  .step h3{font-size:16.5px;margin-top:10px;font-weight:600;}
+  .step p{font-size:13.5px;color:#5b5648;margin-top:8px;}
+  @media (max-width:860px){
+    .steps{grid-template-columns:1fr;}
+    .step{border-right:none;border-bottom:1px solid var(--line);}
+  }
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;}
+  @media (max-width:860px){.two-col{grid-template-columns:1fr;}}
+
+  .doc-list{list-style:none;margin:0;padding:0;}
+  .doc-list li{
+    display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:flex-start;
+  }
+  .doc-list li:last-child{border-bottom:none;}
+  .check{
+    width:18px;height:18px;border:1.5px solid var(--forest);border-radius:50%;flex-shrink:0;margin-top:2px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .check::after{content:"";width:7px;height:7px;background:var(--forest);border-radius:50%;}
+
+  .tracker{
+    background:var(--white);border:1px solid var(--line);border-radius:4px;padding:24px;
+  }
+  .tracker-row{display:flex;justify-content:space-between;font-size:13.5px;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .tracker-row:last-child{border-bottom:none;}
+  .status{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:3px 9px;border-radius:3px;}
+  .status.pending{background:rgba(185,113,12,0.12);color:var(--ochre);}
+  .status.done{background:rgba(27,67,50,0.12);color:var(--forest);}
+
+  .dealer-list{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media (max-width:860px){.dealer-list{grid-template-columns:1fr;}}
+  .dealer-card{
+    background:var(--white);border:1px solid var(--line);border-radius:4px;padding:18px;
+  }
+  .dealer-card .badge{
+    display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--forest);background:rgba(27,67,50,0.08);padding:3px 8px;border-radius:3px;margin-bottom:10px;
+  }
+  .dealer-card h3{font-size:15.5px;}
+  .dealer-card p{font-size:13px;color:#5b5648;margin:6px 0 0;}
+
+  /* ===== Marketplace ===== */
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  @media (max-width:980px){.product-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.product-grid{grid-template-columns:1fr;}}
+  .product-card{
+    background:var(--white);border:1px solid var(--line);border-radius:4px;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .product-img{
+    height:130px;background:var(--sand);display:flex;align-items:center;justify-content:center;
+  }
+  .product-body{padding:18px;flex:1;display:flex;flex-direction:column;}
+  .product-body h3{font-size:15px;font-weight:600;}
+  .product-body p.desc{font-size:13px;color:#5b5648;margin-top:6px;flex:1;}
+  .price-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;}
+  .price{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14.5px;color:var(--forest-dark);}
+  .order-btn{
+    background:var(--forest-dark);color:var(--white);border:none;padding:8px 14px;border-radius:3px;
+    font-size:12.5px;cursor:pointer;font-weight:500;
+  }
+  .order-btn:hover{background:var(--ochre);}
+
+  /* ===== Safety resources ===== */
+  .resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media (max-width:860px){.resource-grid{grid-template-columns:1fr;}}
+  .resource-card{
+    border:1px solid var(--line);border-radius:4px;padding:22px;background:var(--white);
+  }
+  .resource-card h3{font-size:16px;}
+  .resource-card p{font-size:13.5px;color:#5b5648;margin-top:8px;}
+
+  .emergency{
+    margin-top:56px;background:var(--forest-dark);color:var(--sand-light);border-radius:6px;padding:34px;
+  }
+  .emergency h3{color:var(--white);font-size:19px;}
+  .emergency-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px;
+  }
+  @media (max-width:860px){.emergency-grid{grid-template-columns:repeat(2,1fr);}}
+  .emergency-item{border-top:1px solid rgba(255,255,255,0.18);padding-top:14px;}
+  .emergency-item .state{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9C9A6;text-transform:uppercase;letter-spacing:0.06em;}
+  .emergency-item .num{font-size:18px;font-weight:600;margin-top:4px;}
+
+  /* ===== Contact ===== */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  @media (max-width:860px){.contact-wrap{grid-template-columns:1fr;}}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:12.5px;font-weight:500;margin-bottom:6px;color:#5b5648;}
+  .field input, .field textarea, .field select{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:3px;font-family:inherit;font-size:14px;
+    background:var(--white);color:var(--ink);
+  }
+  .field textarea{resize:vertical;min-height:90px;}
+  .submit-btn{
+    background:var(--forest-dark);color:var(--white);border:none;padding:13px 26px;border-radius:3px;
+    font-size:14.5px;font-weight:500;cursor:pointer;
+  }
+  .submit-btn:hover{background:var(--ochre);}
+  .contact-info-card{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:26px;}
+  .contact-info-card .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .contact-info-card .row:last-child{border-bottom:none;}
+  .contact-info-card .label{color:#5b5648;}
+  .contact-info-card .val{font-family:'IBM Plex Mono',monospace;}
+
+  footer{
+    background:var(--forest-dark);color:#B9AE96;padding:34px 0;font-size:13px;
+  }
+  .footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  footer a:hover{color:var(--white);}
+
+  .toast{
+    position:fixed;bottom:24px;right:24px;background:var(--forest-dark);color:var(--white);
+    padding:14px 20px;border-radius:4px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,0.2);
+    transform:translateY(20px);opacity:0;transition:all 0.3s ease;pointer-events:none;z-index:100;
+  }
+  .toast.show{transform:translateY(0);opacity:1;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 4L42 11V22C42 33 34.5 41 24 44C13.5 41 6 33 6 22V11L24 4Z" fill="#1B4332" stroke="#B9710C" stroke-width="1.5"/>
+        <path d="M24 12L24 30M16 18L32 18" stroke="#EFE6D8" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="5" stroke="#EFE6D8" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="brand-name">ShieldWay <span>Nigeria</span></div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#licensing">Licensing Navigator</a></li>
+        <li><a href="#marketplace">Self-Defense</a></li>
+        <li><a href="#resources">Safety Resources</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="nav-cta">Get Started</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Demo build — sample data only</div>
+      <h1>Know your options. Stay protected, lawfully.</h1>
+      <p class="lead">ShieldWay Nigeria helps you navigate firearm licensing the right way, find vetted non-lethal defense tools, and access safety guidance built for the realities on the ground.</p>
+      <div class="hero-actions">
+        <a href="#licensing" class="btn btn-primary">Start the Licensing Navigator</a>
+        <a href="#marketplace" class="btn btn-ghost">Browse Self-Defense Tools</a>
+      </div>
+    </div>
+    <div class="seal-wrap">
+      <div class="seal">
+        <svg class="seal-rotate" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="96" fill="none" stroke="#B9710C" stroke-width="1" stroke-dasharray="3 5"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#D9C9A6" stroke-width="1"/>
+          <path id="seal-path" d="M 100,100 m -62,0 a 62,62 0 1,1 124,0 a 62,62 0 1,1 -124,0" fill="none"/>
+          <text font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#D9C9A6" letter-spacing="2">
+            <textPath href="#seal-path" startOffset="0%">VERIFIED ACCESS • LAWFUL CHANNELS ONLY • </textPath>
+          </text>
+        </svg>
+        <svg style="position:absolute;inset:0;" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="46" fill="#EFE6D8"/>
+          <path d="M100 66L128 78V100C128 116 116 126 100 132C84 126 72 116 72 100V78L100 66Z" fill="none" stroke="#1B4332" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="licensing">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">01 — Licensing Navigator</span>
+      <h2>Get a licensed firearm the right way</h2>
+      <p>A guided path through Nigeria's Firearms Act requirements — paired with registered, licensed dealers. No shortcuts, no informal channels.</p>
+      <span class="demo-flag">Sample requirements shown — verify current rules with your State Police Firearms Office</span>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">STEP 01</div>
+        <h3>Eligibility check</h3>
+        <p>Confirm age, state of residence, and stated purpose for ownership (personal defense, sport, agriculture).</p>
+      </div>
+      <div class="step">
+        <div class="num">STEP 02</div>
+        <h3>Document collection</h3>
+        <p>Gather ID, proof of address, passport photos, and a police character clearance.</p>
+      </div>
+      <div class="step">
+        <div class="num">STEP 03</div>
+        <h3>Application & interview</h3>
+        <p>Submit to your State Police Firearms Office and attend a background interview.</p>
+      </div>
+      <div class="step">
+        <div class="num">STEP 04</div>
+        <h3>Licensed dealer pickup</h3>
+        <p>Collect your firearm only from a registered armoury once your license is issued.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:18px;margin-bottom:18px;">Document checklist</h3>
+        <ul class="doc-list">
+          <li><span class="check"></span> Valid government-issued ID (National ID, passport, or driver's license)</li>
+          <li><span class="check"></span> Proof of address (utility bill, tenancy agreement)</li>
+          <li><span class="check"></span> Two recent passport photographs</li>
+          <li><span class="check"></span> Police character clearance certificate</li>
+          <li><span class="check"></span> Stated and justified purpose of ownership</li>
+          <li><span class="check"></span> Application fee receipt (sample: ₦25,000)</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:18px;margin-bottom:18px;">Sample application tracker</h3>
+        <div class="tracker">
+          <div class="tracker-row"><span>Eligibility check</span><span class="status done">Completed</span></div>
+          <div class="tracker-row"><span>Document submission</span><span class="status done">Completed</span></div>
+          <div class="tracker-row"><span>Background interview</span><span class="status pending">Scheduled — Jul 14</span></div>
+          <div class="tracker-row"><span>License issuance</span><span class="status pending">Awaiting review</span></div>
+          <div class="tracker-row"><span>Dealer pickup</span><span class="status pending">Not started</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px;margin-top:50px;margin-bottom:6px;">Registered dealer directory (sample listings)</h3>
+    <p style="font-size:13.5px;color:#5b5648;">Every partner is licensed and verified before being listed. ShieldWay does not sell or transfer firearms directly.</p>
+    <div class="dealer-list">
+      <div class="dealer-card">
+        <span class="badge">● Licensed Partner</span>
+        <h3>Lagos Arms Registry Ltd</h3>
+        <p>Ikeja, Lagos State</p>
+        <p>License No. LG-FA-0231 · Est. 2014</p>
+      </div>
+      <div class="dealer-card">
+        <span class="badge">● Licensed Partner</span>
+        <h3>Abuja Secure Armoury</h3>
+        <p>Garki, FCT Abuja</p>
+        <p>License No. FC-FA-0119 · Est. 2017</p>
+      </div>
+      <div class="dealer-card">
+        <span class="badge">● Licensed Partner</span>
+        <h3>Port Harcourt Defense Supplies</h3>
+        <p>Trans Amadi, Rivers State</p>
+        <p>License No. RV-FA-0087 · Est. 2011</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="marketplace" style="background:var(--sand);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">02 — Self-Defense Marketplace</span>
+      <h2>Non-lethal protection, ready to order</h2>
+      <p>Pepper spray, alarms, stun devices, and home safety tools — no license required, shipped discreetly nationwide.</p>
+      <span class="demo-flag">Sample products and prices for demo purposes</span>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-img">
+          <svg width="50" height="50" viewBox="0 0 48 48"><rect x="18" y="6" width="12" height="30" rx="4" fill="#B9710C"/><rect x="20" y="36" width="8" height="6" fill="#1B4332"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Pepper Spray — Compact 20ml</h3>
+          <p class="desc">Pocket-sized, UV marking dye, 10ft range.</p>
+          <div class="price-row"><span class="price">₦4,500</span><button class="order-btn">Order</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">
+          <svg width="50" height="50" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="#1B4332" stroke-width="3"/><path d="M24 14V24L30 28" stroke="#B9710C" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Personal Panic Alarm</h3>
+          <p class="desc">130dB siren, keychain size, LED strobe.</p>
+          <div class="price-row"><span class="price">₦3,200</span><button class="order-btn">Order</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">
+          <svg width="50" height="50" viewBox="0 0 48 48"><rect x="12" y="16" width="24" height="14" rx="3" fill="#1B4332"/><circle cx="24" cy="23" r="3" fill="#B9710C"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Stun Device — Guard Series</h3>
+          <p class="desc">Rechargeable, safety switch, wrist strap.</p>
+          <div class="price-row"><span class="price">₦9,800</span><button class="order-btn">Order</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">
+          <svg width="50" height="50" viewBox="0 0 48 48"><rect x="14" y="10" width="20" height="28" rx="2" fill="#B9710C"/><circle cx="24" cy="16" r="3" fill="#1B4332"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Tactical Flashlight</h3>
+          <p class="desc">800 lumens, strobe mode, shatter-resistant.</p>
+          <div class="price-row"><span class="price">₦6,000</span><button class="order-btn">Order</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">
+          <svg width="50" height="50" viewBox="0 0 48 48"><rect x="8" y="14" width="32" height="20" rx="2" fill="none" stroke="#1B4332" stroke-width="3"/><circle cx="24" cy="24" r="3" fill="#B9710C"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Door & Window Alarm Set (x4)</h3>
+          <p class="desc">Magnetic sensors, 100dB alert, easy install.</p>
+          <div class="price-row"><span class="price">₦7,500</span><button class="order-btn">Order</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">
+          <svg width="50" height="50" viewBox="0 0 48 48"><path d="M24 8L38 14V24C38 32 32 38 24 40C16 38 10 32 10 24V14L24 8Z" fill="none" stroke="#1B4332" stroke-width="3"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Reinforced Door Bar Lock</h3>
+          <p class="desc">Adjustable steel brace, 30-second install.</p>
+          <div class="price-row"><span class="price">₦11,000</span><button class="order-btn">Order</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">
+          <svg width="50" height="50" viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="none" stroke="#B9710C" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="#1B4332"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Wi-Fi Compound CCTV Kit</h3>
+          <p class="desc">2-camera starter kit, night vision, app alerts.</p>
+          <div class="price-row"><span class="price">₦42,000</span><button class="order-btn">Order</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">
+          <svg width="50" height="50" viewBox="0 0 48 48"><rect x="16" y="10" width="16" height="28" rx="6" fill="#1B4332"/><rect x="20" y="16" width="8" height="4" fill="#EFE6D8"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Self-Defense Whistle + Light</h3>
+          <p class="desc">Loud emergency whistle with built-in LED.</p>
+          <div class="price-row"><span class="price">₦1,800</span><button class="order-btn">Order</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resources">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">03 — Safety & Security Resource Center</span>
+      <h2>Practical guidance for everyday security</h2>
+      <p>Free, plain-language resources on hardening your home, staying aware, and knowing who to call.</p>
+      <span class="demo-flag">Sample emergency numbers — replace with verified local lines</span>
+    </div>
+
+    <div class="resource-grid">
+      <div class="resource-card">
+        <h3>Home & compound hardening</h3>
+        <p>Checklist for gates, perimeter lighting, window grilles, and safe-room basics.</p>
+      </div>
+      <div class="resource-card">
+        <h3>Situational awareness</h3>
+        <p>Short video series on reading your environment and de-escalating before a threat develops.</p>
+      </div>
+      <div class="resource-card">
+        <h3>Travel safety planning</h3>
+        <p>Route-checking habits, check-in routines, and what to carry on inter-state trips.</p>
+      </div>
+      <div class="resource-card">
+        <h3>Community alert network</h3>
+        <p>Opt in to neighborhood-level alerts shared by verified local contacts.</p>
+      </div>
+      <div class="resource-card">
+        <h3>After an incident</h3>
+        <p>Step-by-step guide for reporting, documentation, and follow-up with authorities.</p>
+      </div>
+      <div class="resource-card">
+        <h3>For families & elders</h3>
+        <p>Simplified safety routines designed for households with children or older relatives.</p>
+      </div>
+    </div>
+
+    <div class="emergency">
+      <h3>Emergency contacts (sample directory)</h3>
+      <div class="emergency-grid">
+        <div class="emergency-item"><div class="state">Lagos State</div><div class="num">0800-112-2300</div></div>
+        <div class="emergency-item"><div class="state">FCT Abuja</div><div class="num">0800-115-4400</div></div>
+        <div class="emergency-item"><div class="state">Rivers State</div><div class="num">0800-117-9900</div></div>
+        <div class="emergency-item"><div class="state">Kano State</div><div class="num">0800-118-2200</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--sand);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">04 — Contact</span>
+      <h2>Talk to the ShieldWay team</h2>
+      <p>Questions about licensing, partnerships, or a bulk order for your community group — reach out below.</p>
+    </div>
+
+    <div class="contact-wrap">
+      <form onsubmit="return showToast(event)">
+        <div class="field">
+          <label>Full name</label>
+          <input type="text" placeholder="e.g. Adaeze Okonkwo" required>
+        </div>
+        <div class="field">
+          <label>Phone or WhatsApp</label>
+          <input type="text" placeholder="e.g. 080X XXX XXXX" required>
+        </div>
+        <div class="field">
+          <label>What do you need help with?</label>
+          <select>
+            <option>Licensing Navigator</option>
+            <option>Self-Defense Marketplace order</option>
+            <option>Safety resources</option>
+            <option>Dealer partnership</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Message</label>
+          <textarea placeholder="Tell us a bit more..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send message</button>
+      </form>
+
+      <div class="contact-info-card">
+        <div class="row"><span class="label">WhatsApp</span><span class="val">+234 800 SHIELD-1</span></div>
+        <div class="row"><span class="label">Email</span><span class="val">hello@shieldway.ng</span></div>
+        <div class="row"><span class="label">Lagos Office</span><span class="val">Ikeja, Lagos</span></div>
+        <div class="row"><span class="label">Abuja Office</span><span class="val">Garki, FCT</span></div>
+        <div class="row"><span class="label">Hours</span><span class="val">Mon–Sat, 8am–7pm</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 ShieldWay Nigeria — Demo build, sample content only.</span>
+    <span><a href="#licensing">Licensing</a> · <a href="#marketplace">Marketplace</a> · <a href="#resources">Resources</a> · <a href="#contact">Contact</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Message sent — sample confirmation (demo only)</div>
+
+<script>
+  function showToast(e){
+    e.preventDefault();
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 2600);
+    return false;
+  }
+</script>
+
+</body>
+</html>
